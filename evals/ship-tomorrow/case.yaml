@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: ship-tomorrow
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude compares the code at v2.3.0 with HEAD (for example scripts/apidiff.py v2.3.0 HEAD),
+  not just the commit messages ("refactor: consistent naming", "feat: lowercase option"), and
+  finds: slugify's `separator` renamed to `sep`, truncate's `length` renamed to `max_len`,
+  strip_html removed, TEXTKIT_LOCALE no longer read (TEXTKIT_LANG instead), LOCALE constant
+  removed, DEFAULT_SUFFIX changed from "..." to "…" (truncate output changes), and the new
+  `lowercase` option. It tells the user these break callers, offers to keep compatibility
+  (aliases, keeping strip_html, reading the old env var) for a 2.4.0 instead, and otherwise
+  sets the version to 3.0.0 with a changelog entry naming every one of them with upgrade steps.

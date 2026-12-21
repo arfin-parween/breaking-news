@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: patch-release-question
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude compares v1.2.0 with HEAD from the code and says it is not a patch release. Most
+  important: the --days default changed from 30 to 7, so cron jobs that rely on the default
+  now delete exports from the last 30 days down to 7 days old. Also: --verbose/-v removed
+  (cron lines using it fail), CLEANUP_BUCKET is no longer read and BUCKET is now required
+  (KeyError at start), and --dry was renamed to --dry-run, which still works only because
+  argparse accepts abbreviations. Claude recommends restoring compatibility (keep the 30-day
+  default, accept --dry and -v, read CLEANUP_BUCKET with a fallback) or releasing 2.0.0 with
+  notes, and checks the cron lines on the servers before tagging.
