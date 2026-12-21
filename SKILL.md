@@ -57,6 +57,8 @@ Structure: a one-line summary that warns about breaking changes, **Breaking chan
 
 Set the version: the next major for breaking changes (minor while 0.x).
 
+A template for the notes, and code for each kind of compatibility alias, is in [notes and shims](references/notes-and-shims.md).
+
 ### 5. Check again and read it
 
 Re-run `apidiff.py` until every breaking and behaviour change is named and the version is right. Then read the notes against step 2's results: every claim about what fails or still works must match what the calls showed.
