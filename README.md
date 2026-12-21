@@ -129,6 +129,10 @@ For one project only, clone it into `.claude/skills/breaking-news` inside that p
 - Static analysis doesn't see dynamic exports, return types, raised exceptions or logic changes inside functions. The old-style calls and a read of the diff cover those.
 - It checks that the notes name each change, not that they explain it well.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
